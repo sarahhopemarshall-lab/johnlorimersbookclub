@@ -65,7 +65,7 @@
             margin-bottom: 25px;
         }
 
-        select, textarea {
+        select, textarea, input[type="password"] {
             width: 100%;
             padding: 12px;
             border: 1px solid #d4c9b5;
@@ -118,6 +118,24 @@
             background-color: #49604f;
         }
 
+        .confirmation {
+            background-color: #f5f1e8;
+            border-radius: 5px;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        .confirmation iframe {
+            width: 100%;
+            height: 160px;
+            border: none;
+        }
+
+        .confirmation p {
+            font-size: 14px;
+            text-align: center;
+        }
+
         @media (max-width: 480px) {
             .checkbox-group {
                 grid-template-columns: 1fr;
@@ -153,21 +171,26 @@
 
         <p>
             Each month, tell me what you're interested
-            in reading about. I will select and ship a book to you.
+            in reading, and I'll select a book just for you.
         </p>
 
         <p>
-            Your membership is your gift.
-            All you need to do is enjoy reading! No book report required!
+            Your membership is fully paid.
+            All you need to do is enjoy reading!
         </p>
 
         <hr>
 
         <h2>Your Monthly Book Request</h2>
 
-        <form id="bookOrderForm">
+        <form
+            id="bookOrderForm"
+            method="POST"
+            action="https://script.google.com/macros/s/AKfycbwLdZ6-AR-QJruxAMjt5KGi8HSbOWOtvkHcUbElqMirL-Ld0WtQOVLx5r9_TMMaOr0/exec"
+            target="orderConfirmation">
 
             <div class="form-group">
+
                 <label for="month">
                     <strong>Which month are you ordering for?</strong>
                 </label>
@@ -187,6 +210,7 @@
                     <option>November</option>
                     <option>December</option>
                 </select>
+
             </div>
 
             <div class="form-group">
@@ -250,6 +274,7 @@
                     </label>
 
                 </div>
+
             </div>
 
             <div class="form-group">
@@ -262,6 +287,7 @@
                     id="interests"
                     name="interests"
                     rows="4"
+                    maxlength="2000"
                     placeholder="Tell me what you're curious about..."></textarea>
 
             </div>
@@ -276,21 +302,61 @@
                     id="requests"
                     name="requests"
                     rows="3"
+                    maxlength="2000"
                     placeholder="Optional"></textarea>
 
             </div>
 
-            <button type="button" id="submitOrder">
+            <div class="form-group">
+
+                <label for="clubCode">
+                    <strong>Your Membership Code</strong>
+                </label>
+
+                <input
+                    type="password"
+                    id="clubCode"
+                    name="clubCode"
+                    placeholder="Enter your private membership code"
+                    required>
+
+            </div>
+
+            <button type="submit" id="submitOrder">
                 Place My Book Order
             </button>
 
         </form>
 
+        <div id="confirmationBox" class="confirmation" hidden>
+
+            <p>Your order result will appear below.</p>
+
+            <iframe
+                name="orderConfirmation"
+                id="orderConfirmation"
+                title="Book order confirmation">
+            </iframe>
+
+        </div>
+
         <hr>
 
-        <p>With love, Sarah & Chris</p>
+        <p>With love, Sarah</p>
 
     </main>
+
+    <script>
+
+        document.getElementById("bookOrderForm")
+            .addEventListener("submit", function () {
+
+                document.getElementById("confirmationBox")
+                    .hidden = false;
+
+            });
+
+    </script>
 
 </body>
 </html>
