@@ -49,7 +49,7 @@
             border-top: 1px solid #d4c9b5;
             margin: 30px 0;
         }
-    </style> 
+
         form {
             text-align: left;
             margin: 25px 0;
@@ -122,11 +122,21 @@
             .checkbox-group {
                 grid-template-columns: 1fr;
             }
-        }
 
+            .container {
+                margin: 10px auto;
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
     <main class="container">
 
         <p class="membership">2027 Membership</p>
@@ -143,11 +153,11 @@
 
         <p>
             Each month, tell me what you're interested
-            in reading, and I'll select a book and ship it to you.
+            in reading, and I'll select a book just for you.
         </p>
 
         <p>
-            Your membership is your gift.
+            Your membership is fully paid.
             All you need to do is enjoy reading!
         </p>
 
@@ -155,87 +165,132 @@
 
         <h2>Your Monthly Book Request</h2>
 
-        
-<form id="bookOrderForm">
+        <form id="bookOrderForm">
 
-    <div class="form-group">
-        <label for="month">
-            <strong>Which month are you ordering for?</strong>
-        </label>
+            <div class="form-group">
+                <label for="month">
+                    <strong>Which month are you ordering for?</strong>
+                </label>
 
-        <select id="month" name="month" required>
-            <option value="">Select a month</option>
-            <option>January</option>
-            <option>February</option>
-            <option>March</option>
-            <option>April</option>
-            <option>May</option>
-            <option>June</option>
-            <option>July</option>
-            <option>August</option>
-            <option>September</option>
-            <option>October</option>
-            <option>November</option>
-            <option>December</option>
-        </select>
-    </div>
+                <select id="month" name="month" required>
+                    <option value="">Select a month</option>
+                    <option>January</option>
+                    <option>February</option>
+                    <option>March</option>
+                    <option>April</option>
+                    <option>May</option>
+                    <option>June</option>
+                    <option>July</option>
+                    <option>August</option>
+                    <option>September</option>
+                    <option>October</option>
+                    <option>November</option>
+                    <option>December</option>
+                </select>
+            </div>
 
-    <div class="form-group">
-        <label><strong>What are you interested in reading?</strong></label>
-        <small>Select all that apply.</small>
+            <div class="form-group">
 
-        <div class="checkbox-group">
+                <label>
+                    <strong>What are you interested in reading?</strong>
+                </label>
 
-            <label><input type="checkbox" name="genre" value="Biography &amp; Memoir"> Biography &amp; Memoir</label>
+                <small>Select all that apply.</small>
 
-            <label><input type="checkbox" name="genre" value="Devotional"> Devotional</label>
+                <div class="checkbox-group">
 
-            <label><input type="checkbox" name="genre" value="Fiction"> Fiction</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Biography &amp; Memoir">
+                        Biography &amp; Memoir
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="History"> History</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Devotional">
+                        Devotional
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Mystery &amp; Suspense"> Mystery &amp; Suspense</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Fiction">
+                        Fiction
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Politics"> Politics</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="History">
+                        History
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Science &amp; Nature"> Science &amp; Nature</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Mystery &amp; Suspense">
+                        Mystery &amp; Suspense
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Sociology"> Sociology</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Politics">
+                        Politics
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Technology"> Technology</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Science &amp; Nature">
+                        Science &amp; Nature
+                    </label>
 
-            <label><input type="checkbox" name="genre" value="Surprise Me"> Surprise Me!</label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Sociology">
+                        Sociology
+                    </label>
 
-        </div>
-    </div>
+                    <label>
+                        <input type="checkbox" name="genre" value="Technology">
+                        Technology
+                    </label>
 
-    <div class="form-group">
-        <label for="interests">
-            <strong>Any particular topics or interests this month?</strong>
-        </label>
+                    <label>
+                        <input type="checkbox" name="genre" value="Surprise Me">
+                        Surprise Me!
+                    </label>
 
-        <textarea id="interests" name="interests" rows="4"
-            placeholder="Tell me what you're curious about..."></textarea>
-    </div>
+                </div>
+            </div>
 
-    <div class="form-group">
-        <label for="requests">
-            <strong>Specific books or authors you'd like to request?</strong>
-        </label>
+            <div class="form-group">
 
-        <textarea id="requests" name="requests" rows="3"
-            placeholder="Optional"></textarea>
-    </div>
+                <label for="interests">
+                    <strong>Any particular topics or interests this month?</strong>
+                </label>
 
-    <button type="button" id="submitOrder">Place My Book Order</button>
+                <textarea
+                    id="interests"
+                    name="interests"
+                    rows="4"
+                    placeholder="Tell me what you're curious about..."></textarea>
 
-</form>
+            </div>
 
+            <div class="form-group">
+
+                <label for="requests">
+                    <strong>Specific books or authors you'd like to request?</strong>
+                </label>
+
+                <textarea
+                    id="requests"
+                    name="requests"
+                    rows="3"
+                    placeholder="Optional"></textarea>
+
+            </div>
+
+            <button type="button" id="submitOrder">
+                Place My Book Order
+            </button>
+
+        </form>
 
         <hr>
 
-        <p>With love, Sarah & Chris </p>
+        <p>With love, Sarah</p>
 
     </main>
+
 </body>
 </html>
